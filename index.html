@@ -988,7 +988,7 @@ body.apx-open{overflow:hidden}
         <h3>教育经历</h3>
         <div class="rd-row">
           <span class="rd-time">2026年09月~2028年03月</span>
-          <span class="rd-org">浙江工商大学</span>
+          <span class="rd-org">浙江工商大学 × 英国萨塞克斯大学</span>
           <span class="rd-major">人工智能与自适应系统（硕士在读）</span>
         </div>
         <p class="rd-courses">主修课程：机器学习、自然语言处理、图像处理、智能系统技术、复杂系统的数学和计算方法、自适应系统</p>
@@ -1022,6 +1022,16 @@ body.apx-open{overflow:hidden}
           <li>接入千问大模型 API，搭建无人化运维+情感陪伴模块，实现多模态交互闭环</li>
           <li>部署 YOLO 动态目标检测模型，实现对目标活体状态的实时视觉特征提取</li>
         </ol>
+        <div class="rd-row rd-project">
+          <span class="rd-time">AIGC 创意广告课程</span>
+          <span class="rd-org">AIGC 商业广告创作与《与 AI 同行》演讲</span>
+          <span class="rd-major">三支短片 · 学生代表</span>
+        </div>
+        <ol class="rd-list">
+          <li>完成《塞北牧乡》《DEEX》《唇动》三支广告短片，覆盖脚本、分镜、文生图关键帧、图生视频与后期剪辑</li>
+          <li>使用万物聚合平台与 Seedance 2.5，围绕角色与包装一致性、流体动态、运镜控制及微距质感逐镜筛选打磨</li>
+          <li>在课程结业仪式作为学生代表分享创作方法，呈现从商业叙事到视觉生成、剪辑调色的完整链路</li>
+        </ol>
       </section>
 
       <section class="rd-sec">
@@ -1049,7 +1059,7 @@ body.apx-open{overflow:hidden}
       <section class="rd-sec">
         <h3>专业技能</h3>
         <p class="rd-line">Python、SQL、Java、微信小程序、云开发</p>
-        <p class="rd-line">Prompt、智能体开发、AIGC 数字人、人工智能训练师高级工</p>
+        <p class="rd-line">Prompt、智能体开发、AIGC 数字人 / 商业广告、Seedance 2.5、人工智能训练师高级工</p>
       </section>
     </article>
   </div>
@@ -1101,6 +1111,36 @@ const PROJECTS = [
       {t:"仿生血液产氧",s:"ZIFB · 游动即产氧",x:40,y:66,w:24,h:18},
     ],
     terminal:"star"
+  },
+  {
+    art:"teal", layout:"hub",
+    kicker:"AIGC COMMERCIAL FILMS", title:"AI Advertising & Speech",
+    cat:"AIGC 广告 · 创意影像", award:"3 支广告短片 · 学生代表发言",
+    name:"与 AI 同行 · AIGC 商业广告创作",
+    desc:"在 AIGC 创意广告课程中完成《塞北牧乡》纯牛奶 TVC、《DEEX》电刻烟嘴创意短片与《唇动》童话感美食广告，覆盖商业脚本、分镜、文生图关键帧、图生视频、剪辑与调色；并在课程结业仪式作为学生代表分享完整创作链路。",
+    tags:["AIGC 广告","脚本与分镜","Seedance 2.5","剪辑与调色"],
+    when:"AIGC 创意广告课程 · 结业项目", role:"广告创作 · 学生代表演讲", video:"",
+    cover:"assets/ai-ads/speech-cover.jpg", coverHint:"课程结业演讲 · 原始PPT封面", coverDetail:true, playPos:"26%",
+    galleryTitle:"三支广告短片与创作链路 · 演讲原稿页面",
+    galleryNote:"以下页面来自你提供的《与 AI 同行》原始演讲 PPT，展示课程作品与制作思路；点击图片可查看完整页面。",
+    gallery:[
+      {src:"assets/ai-ads/saibei-milk.jpg", caption:"01 ·《塞北牧乡》｜乳品情感叙事、八格分镜与流体动态"},
+      {src:"assets/ai-ads/deex.jpg", caption:"02 ·《DEEX》｜情境短剧、口味通感与产品锚点"},
+      {src:"assets/ai-ads/chundong.jpg", caption:"03 ·《唇动》｜对称童话构图、美食微距与后期调色"},
+      {src:"assets/ai-ads/workflow.jpg", caption:"04 · 完整链路｜脚本分镜、文生图关键帧与图生视频"}
+    ],
+    nodes:[
+      {t:"脚本与分镜",s:"商业叙事 · 起承转合",x:7,y:40,w:24,h:18},
+      {t:"文生图关键帧",s:"形象 · 光线 · 产品锚点",x:7,y:66,w:24,h:18},
+      {t:"图生视频",s:"Seedance 2.5 · 运镜",x:40,y:40,w:24,h:18},
+      {t:"剪辑与调色",s:"一致性 · 节奏 · 成片",x:40,y:66,w:24,h:18},
+    ],
+    terminal:"play",
+    designDoc:"assets/ai-ads/ai-student-speech.pptx",
+    designDocText:"下载完整演讲PPT",
+    sourceLabel:"作品与演讲",
+    archTitle:"完整创作链路",
+    stackTitle:"创作关键词"
   },
   {
     art:"blue", layout:"hub",
@@ -1195,6 +1235,8 @@ const PROJECTS = [
 const EXPERIENCE = [
   {logo:"ZJSU<br>× Sussex", name:"浙江工商大学 × 英国萨塞克斯大学", role:"硕士 · 人工智能与自适应系统（AIAS）", chip:"2026 级",
    desc:"专硕学制 1.5 年（2026 秋–2028 春），由萨塞克斯大学授予硕士学位，全英文授课。入学前完成萨塞克斯 8 周学术英语先修课程（Pre-sessional），以三反射板太阳能烤箱 Solar Box Oven 工程实验完成全英文答辩；现跟随人工智能学院董黎刚教授开展学习与研究，聚焦自愈型多智能体网络，并探索仿生鱼机器人与智能水族箱方向，延续 EcoMimic 多模态情感系统主线。", date:"2026.09 – 2028.03"},
+  {logo:"学生<br>代表", name:"AIGC 创意广告课程结业仪式", role:"《与 AI 同行》学生代表演讲", chip:"作品分享",
+   desc:"作为学生代表，围绕《塞北牧乡》《DEEX》《唇动》三支广告短片，分享从商业脚本、分镜、文生图关键帧到图生视频、剪辑与调色的完整创作链路。", date:"课程结业仪式", anchor:"assets/ai-ads/ai-student-speech.pptx"},
   {logo:"实习", name:"杭州澜亭私募基金有限公司", role:"数据运营实习生", chip:"现场交付",
    desc:"用 Python 开发投票系统与财务审批 Skill 模块；编写爬虫采集处理公司指标数据；主导西湖医药论坛大型现场的 AI 同声传译系统搭建与网络调试，保障高压现场稳定运行。", date:"2025.09 – 2026.06"},
   {logo:"AI<br>训练师", name:"人工智能训练师 · 三级 / 高级工", role:"职业技能等级认证", chip:"已取证",
@@ -1212,6 +1254,9 @@ const AWARDS = [
   {art:"#2563eb", icon:"trophy", year:"2026", title:"钱塘城市IP形象征集 · 入围作品", sub:"城市IP · 10件（组）入围作品",
    org:"钱塘城市IP形象作品征集", desc:"提交城市IP形象设计，作品以“卓锦华作品”署名入选官方公布的10件（组）入围作品；此项为入围记录，不表述为最终采用或奖金获奖。", role:"入围作者", go:"官方名单",
    link:"https://mp.weixin.qq.com/s/Ab0-hJSzT5MR2r1g_y1WUQ"},
+  {art:"#087f75", icon:"cert", year:"课程结业", title:"《与 AI 同行》学生代表演讲", sub:"AIGC 创意广告课程 · 发言经历",
+   org:"AIGC 创意广告课程结业仪式", desc:"作为学生代表，围绕《塞北牧乡》《DEEX》《唇动》三支广告短片，分享脚本、分镜、关键帧、图生视频与后期剪辑的完整创作链路。", role:"学生代表", go:"演讲PPT",
+   link:"assets/ai-ads/ai-student-speech.pptx"},
   {art:"#2563eb", icon:"trophy", year:"本科", title:"全国大学生市场调查与分析大赛", sub:"省级一等奖 · 全国三等奖",
    org:"正大杯 · 全国大学生市场调查与分析大赛", desc:"作品《Z世代健康/养生消费数据调查报告》完成数据采集、统计建模与报告撰写，获省级一等奖、全国三等奖。", role:"已获奖", go:"证书", goSoon:true},
   {art:"#be185d", icon:"trophy", year:"2025", title:"“国才杯”国际传播短视频大赛 · 全国三等奖", sub:"国家级 · 国际传播",
@@ -1499,7 +1544,7 @@ function openProject(i){
           ? `<a class="btn btn-primary pd-cta" href="${esc(p.video)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>小红书观看样片</a>`
           : ""}
       ${p.designDoc
-        ? `<a class="btn btn-ghost pd-cta" href="${esc(p.designDoc)}" download><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>下载设计说明</a>`
+        ? `<a class="btn btn-ghost pd-cta" href="${esc(p.designDoc)}" download><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>${esc(p.designDocText||"下载设计说明")}</a>`
         : ""}
     </div>
   `;

@@ -367,6 +367,7 @@ body.resume-open{overflow:hidden}
 .pd-work{display:block;overflow:hidden;border:1px solid var(--border-soft);border-radius:10px;background:var(--bg-elevated);color:var(--text-muted);transition:transform .18s var(--ease),border-color .18s}
 .pd-work:hover{transform:translateY(-2px);border-color:var(--art,var(--accent))}
 .pd-work img{display:block;width:100%;height:auto;background:var(--bg-elevated)}
+.pd-gallery.thumbs .pd-work img{aspect-ratio:16/9;object-fit:cover;object-position:center}
 .pd-work span{display:block;padding:10px 12px;font-size:12.5px;line-height:1.5}
 .pd-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .pd-actions .pd-cta{margin-top:0}
@@ -1122,6 +1123,7 @@ const PROJECTS = [
     when:"AIGC 创意广告课程 · 结业项目", role:"广告创作 · 学生代表演讲", video:"",
     cover:"assets/ai-ads/speech-cover.jpg", coverHint:"课程结业演讲 · 原始PPT封面", coverDetail:true, playPos:"26%",
     galleryTitle:"三支广告短片与创作链路 · 演讲原稿页面",
+    galleryMode:"thumbs",
     galleryNote:"以下页面来自你提供的《与 AI 同行》原始演讲 PPT，展示课程作品与制作思路；点击图片可查看完整页面。",
     gallery:[
       {src:"assets/ai-ads/saibei-milk.jpg", caption:"01 ·《塞北牧乡》｜乳品情感叙事、八格分镜与流体动态"},
@@ -1527,9 +1529,9 @@ function openProject(i){
     ${p.gallery ? `
       <h3 class="pd-sec">${esc(p.galleryTitle||"作品原图")}</h3>
       <p class="pd-gallery-note">${esc(p.galleryNote||"")}</p>
-      <div class="pd-gallery">${p.gallery.map(g=>`
+      <div class="pd-gallery${p.galleryMode?' '+esc(p.galleryMode):''}">${p.gallery.map(g=>`
         <a class="pd-work" href="${esc(g.src)}" target="_blank" rel="noopener">
-          <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy">
+          <img src="${esc(g.src)}" alt="${esc(g.caption)}" decoding="async">
           <span>${esc(g.caption)}</span>
         </a>`).join("")}
       </div>` : ""}

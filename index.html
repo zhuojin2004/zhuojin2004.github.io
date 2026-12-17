@@ -362,6 +362,14 @@ body.resume-open{overflow:hidden}
 .pd-dot{width:3px;height:3px;border-radius:50%;background:var(--text-faint)}
 .pd-award{font-size:13.5px;font-weight:600;color:var(--accent);margin-bottom:12px}
 .pd-desc{font-size:14.5px;line-height:1.85;color:var(--text-muted);margin-bottom:22px}
+.pd-gallery-note{font-size:12.5px;line-height:1.7;color:var(--text-faint);margin:-5px 0 14px}
+.pd-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pd-work{display:block;overflow:hidden;border:1px solid var(--border-soft);border-radius:10px;background:var(--bg-elevated);color:var(--text-muted);transition:transform .18s var(--ease),border-color .18s}
+.pd-work:hover{transform:translateY(-2px);border-color:var(--art,var(--accent))}
+.pd-work img{display:block;width:100%;height:auto;background:var(--bg-elevated)}
+.pd-work span{display:block;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.pd-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pd-actions .pd-cta{margin-top:0}
 .pd-sec{font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.06em;margin:22px 0 13px;display:flex;align-items:center;gap:8px}
 .pd-sec::before{content:"";width:4px;height:15px;background:var(--art,var(--accent));border-radius:2px}
 .arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -383,6 +391,7 @@ body.resume-open{overflow:hidden}
   .pdoc-stage{padding:0}
   .pdoc-doc{border-radius:0;border:none;padding:24px 18px 30px}
   .pdoc-sub{display:none}
+  .pd-gallery{grid-template-columns:1fr}
   .arch-grid{grid-template-columns:1fr}
   .arch-bus{grid-template-columns:1fr}
   .ab-center{min-width:0;width:100%}
@@ -1097,22 +1106,32 @@ const PROJECTS = [
     art:"blue", layout:"hub",
     kicker:"CITY IP DESIGN", title:"Qiantang City IP",
     cat:"城市IP · 视觉设计", award:"10件（组）入围作品 · 2026",
-    name:"钱塘城市IP形象征集 · 入围作品",
-    desc:"参加钱塘城市IP形象作品征集并提交IP形象设计，作品以“卓锦华作品”署名入选官方公布的10件（组）入围作品。官方未单独公开个人入围稿及最终采用者，本页仅按入围口径记录。",
-    tags:["城市IP","视觉创意","设计征集"],
+    name:"奋进兔·钱塘 · 城市IP形象设计",
+    desc:"以机械传感耳、AR护目镜、蓝橙工装与能量背包塑造科技奋斗兔，完成主视觉、三视图及文创周边、城市装置延展；作品以“卓锦华作品”署名入选官方公布的10件（组）入围作品。",
+    tags:["城市IP","角色设定","AIGC 视觉","应用延展"],
     when:"2026 · 杭州钱塘", role:"个人参赛 · 入围作者", video:"",
+    cover:"assets/qiantang/fenjintu-main.jpg", coverHint:"个人投稿主视觉 · 原始文件", coverDetail:true, playPos:"26%",
+    galleryTitle:"原始投稿作品 · 4张高清图",
+    galleryNote:"以下为个人投稿原始文件，非官方后续发布的定稿宣传图；点击图片可查看原尺寸。",
+    gallery:[
+      {src:"assets/qiantang/fenjintu-main.jpg", caption:"01 · 主视觉｜机械传感耳、蓝橙工装与能量背包"},
+      {src:"assets/qiantang/fenjintu-turnaround.jpg", caption:"02 · IP三视图｜正面、侧面与背面设定"},
+      {src:"assets/qiantang/fenjintu-merchandise.jpg", caption:"03 · 文创周边｜手办、徽章、帆布袋、马克杯等"},
+      {src:"assets/qiantang/fenjintu-city.jpg", caption:"04 · 城市装置｜金沙湖畔公共艺术装置设想"}
+    ],
     nodes:[
-      {t:"城市IP形象",s:"钱塘 · 设计征集",x:7,y:40,w:24,h:18},
-      {t:"个人投稿",s:"卓锦华作品",x:7,y:66,w:24,h:18},
-      {t:"官方评审",s:"入围名单公布",x:40,y:40,w:24,h:18},
-      {t:"征集结果",s:"10件（组）入围",x:40,y:66,w:24,h:18},
+      {t:"机械传感耳",s:"银色结构 · 蓝色 LED 光环",x:7,y:40,w:24,h:18},
+      {t:"浪潮与奋进",s:"浪潮徽章 · 冲刺姿态",x:7,y:66,w:24,h:18},
+      {t:"科技工装",s:"AR 护目镜 · 蓝橙配色",x:40,y:40,w:24,h:18},
+      {t:"应用延展",s:"文创周边 · 城市装置",x:40,y:66,w:24,h:18},
     ],
     terminal:"star",
     source:"https://mp.weixin.qq.com/s/Ab0-hJSzT5MR2r1g_y1WUQ",
     sourceText:"查看官方入围名单",
-    sourceLabel:"参赛与入围",
-    archTitle:"项目记录",
-    stackTitle:"关键词"
+    designDoc:"assets/qiantang/fenjintu-design.docx",
+    sourceLabel:"作品与设计说明",
+    archTitle:"设计核心",
+    stackTitle:"设计关键词"
   },
   {
     art:"pink", layout:"hub",
@@ -1281,7 +1300,7 @@ function renderProjects(){
         <span class="d-kicker">${esc(p.kicker)}</span>
         <span class="d-title">${esc(p.title)}</span>
         <span class="cover-hint">${p.coverHint||'概念主视觉 · AI 生成'}</span>
-        <button class="cover-play" style="--pp:${p.playPos||'40%'}" data-play="${i}" aria-label="观看样片"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="cover-play" style="--pp:${p.playPos||'40%'}" data-play="${i}" aria-label="${p.coverDetail?'查看作品详情':'观看样片'}">${p.coverDetail?'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</button>
       </div>` : `
       <div class="diagram">
         <svg class="ring" viewBox="0 0 200 400" fill="none"><circle cx="100" cy="100" r="120" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 10" fill="none"/></svg>
@@ -1460,15 +1479,29 @@ function openProject(i){
     </div>
     <p class="pd-award">${esc(p.award)}</p>
     <p class="pd-desc">${esc(p.desc)}</p>
+    ${p.gallery ? `
+      <h3 class="pd-sec">${esc(p.galleryTitle||"作品原图")}</h3>
+      <p class="pd-gallery-note">${esc(p.galleryNote||"")}</p>
+      <div class="pd-gallery">${p.gallery.map(g=>`
+        <a class="pd-work" href="${esc(g.src)}" target="_blank" rel="noopener">
+          <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy">
+          <span>${esc(g.caption)}</span>
+        </a>`).join("")}
+      </div>` : ""}
     <h3 class="pd-sec">${esc(p.archTitle||"技术架构")}</h3>
     ${archHTML(p)}
     <h3 class="pd-sec">${esc(p.stackTitle||"技术栈")}</h3>
     <div class="pd-tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-    ${p.source
-      ? `<a class="btn btn-primary pd-cta" href="${esc(p.source)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>${esc(p.sourceText||"查看官方证明")}</a>`
-      : p.video
-        ? `<a class="btn btn-primary pd-cta" href="${esc(p.video)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>小红书观看样片</a>`
+    <div class="pd-actions">
+      ${p.source
+        ? `<a class="btn btn-primary pd-cta" href="${esc(p.source)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>${esc(p.sourceText||"查看官方证明")}</a>`
+        : p.video
+          ? `<a class="btn btn-primary pd-cta" href="${esc(p.video)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>小红书观看样片</a>`
+          : ""}
+      ${p.designDoc
+        ? `<a class="btn btn-ghost pd-cta" href="${esc(p.designDoc)}" download><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>下载设计说明</a>`
         : ""}
+    </div>
   `;
   pdocStage.scrollTop=0;
   pdocOverlay.classList.add("open");

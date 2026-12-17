@@ -1094,6 +1094,27 @@ const PROJECTS = [
     terminal:"star"
   },
   {
+    art:"blue", layout:"hub",
+    kicker:"CITY IP DESIGN", title:"Qiantang City IP",
+    cat:"城市IP · 视觉设计", award:"10件（组）入围作品 · 2026",
+    name:"钱塘城市IP形象征集 · 入围作品",
+    desc:"参加钱塘城市IP形象作品征集并提交IP形象设计，作品以“卓锦华作品”署名入选官方公布的10件（组）入围作品。官方未单独公开个人入围稿及最终采用者，本页仅按入围口径记录。",
+    tags:["城市IP","视觉创意","设计征集"],
+    when:"2026 · 杭州钱塘", role:"个人参赛 · 入围作者", video:"",
+    nodes:[
+      {t:"城市IP形象",s:"钱塘 · 设计征集",x:7,y:40,w:24,h:18},
+      {t:"个人投稿",s:"卓锦华作品",x:7,y:66,w:24,h:18},
+      {t:"官方评审",s:"入围名单公布",x:40,y:40,w:24,h:18},
+      {t:"征集结果",s:"10件（组）入围",x:40,y:66,w:24,h:18},
+    ],
+    terminal:"star",
+    source:"https://mp.weixin.qq.com/s/Ab0-hJSzT5MR2r1g_y1WUQ",
+    sourceText:"查看官方入围名单",
+    sourceLabel:"参赛与入围",
+    archTitle:"项目记录",
+    stackTitle:"关键词"
+  },
+  {
     art:"pink", layout:"hub",
     kicker:"AI SERIALIZED STORY", title:"Cat City Chronicle",
     cat:"AI 视频剧集", award:"持续更新 · 主线项目",
@@ -1169,6 +1190,9 @@ const EXPERIENCE = [
 const AWARDS = [
   {art:"#be4268", icon:"trophy", year:"2025", title:"中国高校智能机器人创意大赛 · 全国一等奖", sub:"国家级 · 项目负责人",
    org:"EcoMimic 3.0 多模态仿生水族箱", desc:"独立完成云后端、大模型 API 编排与 YOLO 视觉部署，作品获全国一等奖。", role:"已获奖", go:"项目", goSoon:true},
+  {art:"#2563eb", icon:"trophy", year:"2026", title:"钱塘城市IP形象征集 · 入围作品", sub:"城市IP · 10件（组）入围作品",
+   org:"钱塘城市IP形象作品征集", desc:"提交城市IP形象设计，作品以“卓锦华作品”署名入选官方公布的10件（组）入围作品；此项为入围记录，不表述为最终采用或奖金获奖。", role:"入围作者", go:"官方名单",
+   link:"https://mp.weixin.qq.com/s/Ab0-hJSzT5MR2r1g_y1WUQ"},
   {art:"#2563eb", icon:"trophy", year:"本科", title:"全国大学生市场调查与分析大赛", sub:"省级一等奖 · 全国三等奖",
    org:"正大杯 · 全国大学生市场调查与分析大赛", desc:"作品《Z世代健康/养生消费数据调查报告》完成数据采集、统计建模与报告撰写，获省级一等奖、全国三等奖。", role:"已获奖", go:"证书", goSoon:true},
   {art:"#be185d", icon:"trophy", year:"2025", title:"“国才杯”国际传播短视频大赛 · 全国三等奖", sub:"国家级 · 国际传播",
@@ -1283,7 +1307,7 @@ function renderProjects(){
         </div>
       </div>
       <button class="card-source" data-detail="${i}">
-        <span class="cs-l"><svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>技术架构</span>
+        <span class="cs-l"><svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>${esc(p.sourceLabel||"技术架构")}</span>
         <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </button>
     </article>`;
@@ -1330,7 +1354,9 @@ function renderAwards(){
         <span class="role">${fmt(a.role)}</span>
         ${a.status
           ? `<span class="go-static">${esc(a.status.foot)}</span>`
-          : `<button class="go" data-soon="${esc(a.org)}：链接待填写">${esc(a.go)} <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>`}
+          : a.link
+            ? `<a class="go" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.go)} <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
+            : `<button class="go" data-soon="${esc(a.org)}：链接待填写">${esc(a.go)} <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>`}
       </div>
     </div>`).join("");
 }
@@ -1434,11 +1460,15 @@ function openProject(i){
     </div>
     <p class="pd-award">${esc(p.award)}</p>
     <p class="pd-desc">${esc(p.desc)}</p>
-    <h3 class="pd-sec">技术架构</h3>
+    <h3 class="pd-sec">${esc(p.archTitle||"技术架构")}</h3>
     ${archHTML(p)}
-    <h3 class="pd-sec">技术栈</h3>
+    <h3 class="pd-sec">${esc(p.stackTitle||"技术栈")}</h3>
     <div class="pd-tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-    ${p.video?`<a class="btn btn-primary pd-cta" href="${esc(p.video)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>小红书观看样片</a>`:""}
+    ${p.source
+      ? `<a class="btn btn-primary pd-cta" href="${esc(p.source)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>${esc(p.sourceText||"查看官方证明")}</a>`
+      : p.video
+        ? `<a class="btn btn-primary pd-cta" href="${esc(p.video)}" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>小红书观看样片</a>`
+        : ""}
   `;
   pdocStage.scrollTop=0;
   pdocOverlay.classList.add("open");
